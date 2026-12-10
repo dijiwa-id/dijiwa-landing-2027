@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    env_file: .env           # NUXT_ADMIN_EMAIL, NUXT_ADMIN_PASSWORD, NUXT_PUBLIC_SITE_URL, webhooks…
+    volumes: ["dijiwa-data:/data"]   # SQLite database + uploaded images (persistent)
+volumes:
+  dijiwa-data:

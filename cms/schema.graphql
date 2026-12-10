@@ -1,0 +1,17 @@
+# Content model — mirrors TDD §05
+type Category { slug: String! label: String! }
+type Project {
+  id: ID!
+  title: String!
+  slug: String! @unique
+  clientName: String!
+  releaseYear: Int!
+  featuredOrder: Int
+  industryCategory: Category!
+  services: [String!]!
+  accentColor: String          # hex used for procedural thumbnails / UI accents
+  motif: String                # vision | luxury | geometry | editorial | grid | pulse
+  spatialConfig: { posX: Float!  posY: Float!  posZ: Float!  cardAspectRatio: String!  cardScale: Float }
+  canvasMedia: { thumbnailKtx2Url: URL!  thumbnailFallbackWebp: URL!  hoverPreviewVideoUrl: URL }
+  caseStudy: { headline: String!  executiveSummary: RichText!  clientImpactMetric: String  liveProjectUrl: URL  modularBlocks: [CaseStudyBlock!]! }
+}

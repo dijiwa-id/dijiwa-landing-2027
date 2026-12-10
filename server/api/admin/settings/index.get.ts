@@ -1,0 +1,1 @@
+export default defineEventHandler(() => ({ groups: adminSettings(useDb()), runtime: { provider: String(useRuntimeConfig().cmsProvider), siteUrl: String(useRuntimeConfig().public.siteUrl), envWebhook: !!useRuntimeConfig().inquiryWebhookUrl, envSlack: !!useRuntimeConfig().inquirySlackWebhookUrl, node: process.version } }))

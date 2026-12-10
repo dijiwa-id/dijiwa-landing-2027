@@ -1,0 +1,920 @@
+{
+  "categories": [
+    {
+      "slug": "ai",
+      "label": "A.I. & Computer Vision"
+    },
+    {
+      "slug": "iot",
+      "label": "Enterprise & IoT"
+    },
+    {
+      "slug": "web3d",
+      "label": "Web & 3D"
+    },
+    {
+      "slug": "branding",
+      "label": "Branding & Packaging"
+    },
+    {
+      "slug": "uiux",
+      "label": "UI/UX & Apps"
+    }
+  ],
+  "projects": [
+    {
+      "id": "01",
+      "title": "panon.ai — Computer Vision & Surveillance AI",
+      "slug": "panon-ai",
+      "clientName": "panon.ai (AI Startup)",
+      "releaseYear": 2025,
+      "featuredOrder": 1,
+      "industryCategory": {
+        "slug": "ai",
+        "label": "A.I. & Computer Vision"
+      },
+      "services": [
+        "Brand Identity",
+        "UI/UX",
+        "Dashboard"
+      ],
+      "spatialConfig": {
+        "posX": -300,
+        "posY": 180,
+        "posZ": 20,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1.15
+      },
+      "accentColor": "#E10613",
+      "motif": "vision",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/panon-ai.ktx2",
+        "thumbnailFallbackWebp": "/media/panon-ai.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Making autonomous surveillance AI trustworthy at first glance.",
+        "executiveSummary": "panon.ai trusted us to shape a complete brand: identity, design system and analytics dashboard for their Surveillance AI and Computer Vision product. We turned serious tech into something people actually feel good about using.",
+        "clientImpactMetric": "Consistent visuals across every touchpoint made complex Computer Vision easy to understand, and easy to trust.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Brand Identity System",
+              "Supergraphic & Guidelines",
+              "AI Analytic Dashboard UI/UX",
+              "Mobile & Web Design"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Making autonomous surveillance AI trustworthy at first glance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "title": "Almeera Beauty — Luxury Packaging & Identity",
+      "slug": "almeera-beauty",
+      "clientName": "Almeera Beauty Skincare",
+      "releaseYear": 2025,
+      "featuredOrder": 2,
+      "industryCategory": {
+        "slug": "branding",
+        "label": "Branding & Packaging"
+      },
+      "services": [
+        "Packaging",
+        "Brand Identity",
+        "3D Mockup"
+      ],
+      "spatialConfig": {
+        "posX": 760,
+        "posY": -120,
+        "posZ": -40,
+        "cardAspectRatio": "4:5",
+        "cardScale": 1
+      },
+      "accentColor": "#D4AF37",
+      "motif": "luxury",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/almeera-beauty.ktx2",
+        "thumbnailFallbackWebp": "/media/almeera-beauty.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Capturing the essence of modern beauty.",
+        "executiveSummary": "For Almeera Beauty we built a packaging system that feels like a deep breath: soft, sophisticated palettes, minimalist type, and an elegance that reads from across the shelf.",
+        "clientImpactMetric": "Packaging that stands out at retail and wins over shoppers who want a premium beauty moment.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Luxury Packaging Design",
+              "Brand Identity & Monogram",
+              "3D Product Mockups",
+              "Visual Guidelines"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Capturing the essence of modern beauty."
+          }
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "title": "Lemberg.wine — Tulbagh Valley Luxury Estate",
+      "slug": "lemberg-wine",
+      "clientName": "Lemberg Wine Estate (South Africa)",
+      "releaseYear": 2025,
+      "featuredOrder": 3,
+      "industryCategory": {
+        "slug": "web3d",
+        "label": "Web & 3D"
+      },
+      "services": [
+        "Fullstack Web",
+        "UI/UX",
+        "CMS"
+      ],
+      "spatialConfig": {
+        "posX": -1250,
+        "posY": -420,
+        "posZ": -20,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1.1
+      },
+      "accentColor": "#E10613",
+      "motif": "editorial",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/lemberg-wine.ktx2",
+        "thumbnailFallbackWebp": "/media/lemberg-wine.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Pouring elegance into the digital space.",
+        "executiveSummary": "A luxurious, immersive site for the Lemberg estate in Tulbagh Valley, South Africa. Rich storytelling, smooth navigation, and a vintage allocation flow that makes reserving a bottle feel like a toast.",
+        "clientImpactMetric": "Heritage storytelling that drives engagement and builds loyalty with connoisseurs and newcomers alike.",
+        "liveProjectUrl": "https://lemberg.wine",
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Fullstack Web Development",
+              "Editorial Luxury UI/UX",
+              "Studio CMS Dashboard",
+              "Wine Club & Allocation Flow"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Pouring elegance into the digital space."
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "title": "Clairis — AI Skin Health App",
+      "slug": "clairis",
+      "clientName": "Clairis",
+      "releaseYear": 2025,
+      "featuredOrder": 4,
+      "industryCategory": {
+        "slug": "ai",
+        "label": "A.I. & Computer Vision"
+      },
+      "services": [
+        "AI / Computer Vision",
+        "Mobile UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": -2250,
+        "posY": -2200,
+        "posZ": 0,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "vision",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/clairis.ktx2",
+        "thumbnailFallbackWebp": "/media/clairis.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Skin health, one friendly scan away.",
+        "executiveSummary": "A calm, trustworthy mobile app that guides people through a photo-based skin check and turns the result into clear next steps.",
+        "clientImpactMetric": null,
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Mobile App UI/UX",
+              "AI Scan Flow Design",
+              "Design System",
+              "Brand Application"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "title": "Digital Twin & Enterprise Command Center",
+      "slug": "digital-twin-command",
+      "clientName": "Industrial & Smart Estate Infrastructure",
+      "releaseYear": 2026,
+      "featuredOrder": 5,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "Digital Twin",
+        "IoT",
+        "Dashboard"
+      ],
+      "spatialConfig": {
+        "posX": 1100,
+        "posY": -900,
+        "posZ": 40,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1.2
+      },
+      "accentColor": "#FF1E27",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/digital-twin-command.ktx2",
+        "thumbnailFallbackWebp": "/media/digital-twin-command.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Turning complexity into absolute clarity.",
+        "executiveSummary": "A Digital Twin interface that bridges physical assets and their digital counterparts, turning massive real-time data streams into clear, actionable insight on a single command screen.",
+        "clientImpactMetric": "Teams can monitor, simulate and optimize operations with precision, without drowning in data.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Digital Twin UI/UX",
+              "Real-time Telemetry Dashboard",
+              "3D Spatial Interface",
+              "Design System"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Turning complexity into absolute clarity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "title": "Command Center Dashboard UI/UX",
+      "slug": "command-center-dashboard",
+      "clientName": "Enterprise Operations",
+      "releaseYear": 2026,
+      "featuredOrder": 6,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "Dashboard",
+        "UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": -900,
+        "posY": 1350,
+        "posZ": -30,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/command-center-dashboard.ktx2",
+        "thumbnailFallbackWebp": "/media/command-center-dashboard.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "One screen to command the whole operation.",
+        "executiveSummary": "A command-center dashboard that brings many data sources together with a crisp information hierarchy, so the important stuff always rises to the top.",
+        "clientImpactMetric": "Faster operational decisions thanks to well-structured information.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Dashboard UI/UX",
+              "Data Visualization",
+              "Component Library"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "One screen to command the whole operation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "title": "Radiant Healthcare — Medical Mobile App Revamp",
+      "slug": "malaysian-healthcare",
+      "clientName": "Malaysian Digital Healthcare Provider",
+      "releaseYear": 2025,
+      "featuredOrder": 7,
+      "industryCategory": {
+        "slug": "uiux",
+        "label": "UI/UX & Apps"
+      },
+      "services": [
+        "UI/UX",
+        "Mobile App",
+        "Design System"
+      ],
+      "spatialConfig": {
+        "posX": -2100,
+        "posY": 260,
+        "posZ": 0,
+        "cardAspectRatio": "4:5",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "pulse",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/malaysian-healthcare.ktx2",
+        "thumbnailFallbackWebp": "/media/malaysian-healthcare.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Designing healthcare is designing trust.",
+        "executiveSummary": "We gave a Malaysian digital healthcare provider's medical app a full UI/UX revamp: safe and accurate with sensitive data, yet warm, intuitive and modern for patients, doctors and clinic admins.",
+        "clientImpactMetric": "A design that serves both the technical and the emotional needs of every kind of user.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "UX Research & Flows",
+              "Mobile App UI Design",
+              "Design System",
+              "Prototype & Handoff"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Designing healthcare is designing trust."
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "title": "Afrasean — Community Web Portal",
+      "slug": "afrasean",
+      "clientName": "Afrasean",
+      "releaseYear": 2025,
+      "featuredOrder": 8,
+      "industryCategory": {
+        "slug": "web3d",
+        "label": "Web & 3D"
+      },
+      "services": [
+        "Fullstack Web",
+        "UI/UX",
+        "CMS"
+      ],
+      "spatialConfig": {
+        "posX": -3000,
+        "posY": -2200,
+        "posZ": 0,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "editorial",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/afrasean.ktx2",
+        "thumbnailFallbackWebp": "/media/afrasean.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Connecting community, fostering growth.",
+        "executiveSummary": "A clean community portal with a bold hero, clear navigation and mobile-first layouts that make people, news and opportunities easy to find.",
+        "clientImpactMetric": null,
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Fullstack Web Development",
+              "UI/UX Design",
+              "Responsive Mobile Layouts",
+              "Content Management"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "title": "Tangkas ERP — Enterprise Resource Planning",
+      "slug": "tangkas-erp",
+      "clientName": "Tangkas",
+      "releaseYear": 2025,
+      "featuredOrder": 9,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "Fullstack Web",
+        "UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": 2400,
+        "posY": 1700,
+        "posZ": -40,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "editorial",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/tangkas-erp.ktx2",
+        "thumbnailFallbackWebp": "/media/tangkas-erp.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Enterprise software that feels fast.",
+        "executiveSummary": "An ERP system with a clean interface and streamlined flows that make everyday business operations feel lighter.",
+        "clientImpactMetric": "Enterprise software that teams actually enjoy adopting.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "ERP Web App",
+              "UI/UX Design",
+              "Design System"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Enterprise software that feels fast."
+          }
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "title": "PLN Digital Twin — Power & CCTV Telemetry",
+      "slug": "pln-digital-twin",
+      "clientName": "PLN (Smart Estate)",
+      "releaseYear": 2026,
+      "featuredOrder": 10,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "Digital Twin",
+        "IoT",
+        "CCTV"
+      ],
+      "spatialConfig": {
+        "posX": -1700,
+        "posY": 1250,
+        "posZ": 25,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1.1
+      },
+      "accentColor": "#FF1E27",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/pln-digital-twin.ktx2",
+        "thumbnailFallbackWebp": "/media/pln-digital-twin.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Live power and CCTV telemetry, unified.",
+        "executiveSummary": "A Digital Twin that brings real-time power telemetry and CCTV into one unified view, so nothing slips by around the clock.",
+        "clientImpactMetric": "Centralized 24/7 monitoring for critical infrastructure.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Digital Twin Platform",
+              "Telemetry Dashboard",
+              "CCTV Integration UI"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Live power and CCTV telemetry, unified."
+          }
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "title": "Marlir — Mobility Mobile App",
+      "slug": "marlir",
+      "clientName": "Marlir",
+      "releaseYear": 2024,
+      "featuredOrder": 11,
+      "industryCategory": {
+        "slug": "uiux",
+        "label": "UI/UX & Apps"
+      },
+      "services": [
+        "Mobile UI/UX",
+        "Branding"
+      ],
+      "spatialConfig": {
+        "posX": -1500,
+        "posY": -2200,
+        "posZ": 0,
+        "cardAspectRatio": "4:5",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "geometry",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/marlir.ktx2",
+        "thumbnailFallbackWebp": "/media/marlir.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Mobility, made simple and friendly.",
+        "executiveSummary": "A fresh mobile experience with a clear brand look, easy booking flows and bold, readable screens for every journey.",
+        "clientImpactMetric": null,
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Mobile App UI/UX",
+              "Brand Application",
+              "Prototype",
+              "Design System"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "title": "Smart BJB — Banking Web Portal",
+      "slug": "smart-bjb",
+      "clientName": "BJB",
+      "releaseYear": 2024,
+      "featuredOrder": 12,
+      "industryCategory": {
+        "slug": "uiux",
+        "label": "UI/UX & Apps"
+      },
+      "services": [
+        "UI/UX",
+        "Enterprise Web"
+      ],
+      "spatialConfig": {
+        "posX": -750,
+        "posY": -2200,
+        "posZ": 0,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/smart-bjb.ktx2",
+        "thumbnailFallbackWebp": "/media/smart-bjb.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Secure banking, made easy to use.",
+        "executiveSummary": "A clear, trustworthy sign-in and portal experience for a banking environment, where calm layouts and strong hierarchy lower friction.",
+        "clientImpactMetric": null,
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Portal UI/UX",
+              "Secure Sign-in Flow",
+              "Design System",
+              "Responsive Layouts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "title": "Medio — Electronic Medical Record Website",
+      "slug": "medio-rme",
+      "clientName": "Medio",
+      "releaseYear": 2024,
+      "featuredOrder": 13,
+      "industryCategory": {
+        "slug": "uiux",
+        "label": "UI/UX & Apps"
+      },
+      "services": [
+        "UI/UX",
+        "Web"
+      ],
+      "spatialConfig": {
+        "posX": 0,
+        "posY": -2200,
+        "posZ": 0,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "pulse",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/medio-rme.ktx2",
+        "thumbnailFallbackWebp": "/media/medio-rme.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Healthcare tech with a human face.",
+        "executiveSummary": "A friendly marketing site for an electronic medical record product, built to explain clearly and earn trust at first glance.",
+        "clientImpactMetric": null,
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Website UI/UX",
+              "Landing Page Design",
+              "Responsive Layouts",
+              "Content Structure"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "title": "Earsh Tours — Travel Website Showcase",
+      "slug": "earshtours",
+      "clientName": "Earsh Tours",
+      "releaseYear": 2024,
+      "featuredOrder": 14,
+      "industryCategory": {
+        "slug": "web3d",
+        "label": "Web & 3D"
+      },
+      "services": [
+        "Fullstack Web",
+        "UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": 1750,
+        "posY": -2200,
+        "posZ": 0,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "editorial",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/earshtours.ktx2",
+        "thumbnailFallbackWebp": "/media/earshtours.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Trips that start with a great first click.",
+        "executiveSummary": "A bright, image-led travel website showcase with an easy-to-browse layout and clear booking-style calls to action.",
+        "clientImpactMetric": null,
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Fullstack Web Development",
+              "UI/UX Design",
+              "Responsive Layouts",
+              "Content Management"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "title": "HR Apps Dashboard UI/UX",
+      "slug": "hr-dashboard",
+      "clientName": "HR Platform",
+      "releaseYear": 2025,
+      "featuredOrder": 15,
+      "industryCategory": {
+        "slug": "uiux",
+        "label": "UI/UX & Apps"
+      },
+      "services": [
+        "Dashboard",
+        "UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": -2300,
+        "posY": -1100,
+        "posZ": 20,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "pulse",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/hr-dashboard.ktx2",
+        "thumbnailFallbackWebp": "/media/hr-dashboard.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Human-centric design for people operations.",
+        "executiveSummary": "An HR dashboard designed around people: functional, accessible, and tailored to the ecosystem it lives in. Because HR tools should feel a little human.",
+        "clientImpactMetric": "Smoother, simpler HR workflows for busy teams.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "HR Dashboard UI/UX",
+              "Responsive Web App",
+              "Design System"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Human-centric design for people operations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "title": "IoT Apps Dashboard UI/UX",
+      "slug": "iot-dashboard",
+      "clientName": "IoT Platform",
+      "releaseYear": 2026,
+      "featuredOrder": 16,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "IoT",
+        "Dashboard"
+      ],
+      "spatialConfig": {
+        "posX": 2000,
+        "posY": 900,
+        "posZ": 50,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#FF1E27",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/iot-dashboard.ktx2",
+        "thumbnailFallbackWebp": "/media/iot-dashboard.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Sensors, made legible.",
+        "executiveSummary": "An IoT dashboard that presents device telemetry clearly, from friendly at-a-glance views down to the technical detail when you need it.",
+        "clientImpactMetric": "Clearer, more responsive monitoring of connected devices.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "IoT Dashboard UI/UX",
+              "Device Management Views",
+              "Mobile Companion"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Sensors, made legible."
+          }
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "title": "Digital Twin UI/UX — Spatial Asset Monitor",
+      "slug": "digital-twin-ui",
+      "clientName": "Confidential Enterprise Client",
+      "releaseYear": 2026,
+      "featuredOrder": 17,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "Digital Twin",
+        "UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": 300,
+        "posY": 1100,
+        "posZ": 30,
+        "cardAspectRatio": "1:1",
+        "cardScale": 1
+      },
+      "accentColor": "#FF1E27",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/digital-twin-ui.ktx2",
+        "thumbnailFallbackWebp": "/media/digital-twin-ui.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Physical assets, mirrored in real time.",
+        "executiveSummary": "An immersive interface that turns streams of live asset data into a clear digital view for monitoring and simulating operations. Less squinting at numbers, more seeing the picture.",
+        "clientImpactMetric": "Operational precision through spatial visualization that is easy to read.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Digital Twin Interface",
+              "Simulation Views",
+              "Alert & Event Center"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Physical assets, mirrored in real time."
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "title": "Medical Apps Dashboard UI/UX",
+      "slug": "medical-dashboard",
+      "clientName": "Healthcare Platform",
+      "releaseYear": 2025,
+      "featuredOrder": 18,
+      "industryCategory": {
+        "slug": "uiux",
+        "label": "UI/UX & Apps"
+      },
+      "services": [
+        "Dashboard",
+        "UI/UX"
+      ],
+      "spatialConfig": {
+        "posX": -300,
+        "posY": -1250,
+        "posZ": 0,
+        "cardAspectRatio": "4:5",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "pulse",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/medical-dashboard.ktx2",
+        "thumbnailFallbackWebp": "/media/medical-dashboard.webp",
+        "hoverPreviewVideoUrl": null
+      },
+      "caseStudy": {
+        "headline": "Clinical accuracy, calm interface.",
+        "executiveSummary": "A medical dashboard that places precise clinical data inside a calm, easy-to-read interface, so clinicians can focus on care instead of clicking.",
+        "clientImpactMetric": "Clear clinical information for medical professionals.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Medical Dashboard UI/UX",
+              "Role-based Views",
+              "Accessibility Review"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Clinical accuracy, calm interface."
+          }
+        ]
+      }
+    }
+  ]
+}

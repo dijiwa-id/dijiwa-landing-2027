@@ -1,0 +1,13 @@
+node_modules
+.nuxt
+.output
+dist
+.env
+*.log
+.data
+.DS_Store
+Thumbs.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+backups/
