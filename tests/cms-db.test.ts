@@ -232,3 +232,16 @@ describe('login throttling helpers', () => {
     rateReset('k'); expect(rateBlocked('k', 8, 60_000)).toBe(false)
   })
 })
+
+describe('project gallery', () => {
+  it('keeps at most 3 valid, unique gallery images and drops the cover / foreign URLs', () => {
+    const r = validateProject(db, input({ canvasMedia: { thumbnailFallbackWebp: '/media/test.webp', gallery: ['/media/test.webp', '/media/gallery/a.webp', '/media/gallery/a.webp', 'http://evil/x.png', '/uploads/b.webp', '/media/gallery/c.mp4', '/media/gallery/d.webp'] } }))
+    expect(r.ok).toBe(true)
+    if (r.ok) expect(r.value.canvasMedia.gallery).toEqual(['/media/gallery/a.webp', '/uploads/b.webp', '/media/gallery/c.mp4'])
+  })
+  it('seeds galleries and always exposes a gallery array', () => {
+    const p = publicCatalog(db).projects
+    expect(p.find((x: any) => x.slug === 'panon-ai')!.canvasMedia.gallery!.length).toBeGreaterThan(0)
+    expect(p.every((x: any) => Array.isArray(x.canvasMedia.gallery))).toBe(true)
+  })
+})

@@ -39,8 +39,8 @@ function pickService(preset: string) { svcOpen.value = false; inquiry.open({ ser
       </button>
 
       <!-- Centred logo -->
-      <NuxtLink to="/" class="pointer-events-auto justify-self-center pt-0.5 transition-all duration-500 ease-out" :class="scrolled ? '!pointer-events-none -translate-y-6 !opacity-0 invisible delay-150' : ''" :tabindex="scrolled ? -1 : undefined" :aria-hidden="scrolled" aria-label="Dijiwa — home">
-        <BrandLogo class="w-[120px] sm:w-[152px]" />
+      <NuxtLink to="/" class="pointer-events-auto justify-self-center pt-0.5 transition-all duration-500 ease-out" :class="[isLabs ? 'mix-blend-difference' : '', scrolled ? '!pointer-events-none -translate-y-6 !opacity-0 invisible delay-150' : '']" :tabindex="scrolled ? -1 : undefined" :aria-hidden="scrolled" aria-label="Dijiwa — home">
+        <BrandLogo :variant="isLabs ? 'labs' : 'main'" :class="isLabs ? 'w-[168px] sm:w-[220px]' : 'w-[120px] sm:w-[152px]'" />
       </NuxtLink>
 
       <!-- Right: text link + button -->

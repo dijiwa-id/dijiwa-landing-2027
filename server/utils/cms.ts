@@ -10,7 +10,7 @@ export interface Project {
   featuredOrder: number | null; industryCategory: Category; services: string[]
   accentColor?: string; motif?: string
   spatialConfig: { posX: number; posY: number; posZ: number; cardAspectRatio: '16:9' | '4:5' | '1:1'; cardScale: number }
-  canvasMedia: { thumbnailKtx2Url: string; thumbnailFallbackWebp: string; hoverPreviewVideoUrl: string | null }
+  canvasMedia: { thumbnailKtx2Url: string; thumbnailFallbackWebp: string; hoverPreviewVideoUrl: string | null; gallery?: string[] }
   caseStudy: {
     headline: string; executiveSummary: string; clientImpactMetric: string | null
     liveProjectUrl: string | null; modularBlocks: Array<Record<string, any>>
@@ -55,7 +55,7 @@ function normalizeProject(p: any): Project {
       cardScale: sc.cardScale > 0 ? sc.cardScale : 1
     },
     services: p.services || [],
-    canvasMedia: { hoverPreviewVideoUrl: null, ...(p.canvasMedia || {}) },
+    canvasMedia: { hoverPreviewVideoUrl: null, ...(p.canvasMedia || {}), gallery: Array.isArray(p.canvasMedia?.gallery) ? p.canvasMedia.gallery : [] },
     caseStudy: { clientImpactMetric: null, liveProjectUrl: null, modularBlocks: [], ...(p.caseStudy || {}) }
   }
 }

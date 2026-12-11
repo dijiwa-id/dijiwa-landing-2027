@@ -43,6 +43,5 @@ defineExpose({})
   <SpatialLoader v-if="onLabs && spatial.view.value === 'canvas' && ['detecting', 'loading'].includes(spatial.status.value)" />
   <template v-if="onLabs && spatial.view.value === 'canvas' && spatial.status.value === 'ready'">
     <SpatialHud />
-    <HoverLabel />
   </template>
 </template>

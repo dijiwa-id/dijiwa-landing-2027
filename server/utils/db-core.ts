@@ -88,7 +88,25 @@ export function openDb(path: string): Db {
     db.exec('BEGIN')
     try { db.exec(MIGRATIONS[v]); db.exec(`PRAGMA user_version = ${v + 1}`); db.exec('COMMIT') } catch (e) { db.exec('ROLLBACK'); throw e }
   }
+  backfillGalleries(db)
   return db
+}
+
+/** One-off: databases seeded before galleries existed get the bundled gallery images (only where the project has no `gallery` key yet). */
+function backfillGalleries(db: Db) {
+  if (db.prepare("SELECT 1 FROM settings WHERE key = '_gallery_seed_v1'").get()) return
+  const rows = db.prepare('SELECT id, slug, media FROM projects').all() as any[]
+  const bundled = new Map((projectsFile as any).projects.map((p: any) => [p.slug, p.canvasMedia?.gallery || []]))
+  db.exec('BEGIN')
+  try {
+    for (const r of rows) {
+      let m: any; try { m = JSON.parse(r.media) } catch { continue }
+      const g = bundled.get(r.slug) as string[] | undefined
+      if (m && !('gallery' in m) && g?.length) db.prepare('UPDATE projects SET media = ? WHERE id = ?').run(JSON.stringify({ ...m, gallery: g }), r.id)
+    }
+    db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('_gallery_seed_v1', '1')").run()
+    db.exec('COMMIT')
+  } catch (e) { db.exec('ROLLBACK'); throw e }
 }
 
 /** First run only: import the bundled catalogue (server/data/projects.json) so the site is never empty. */

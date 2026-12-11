@@ -4,6 +4,7 @@
 const route = useRoute()
 const cfg = useRuntimeConfig()
 const spatial = useSpatial()
+const bento = useBentoModal()
 const { data: catalog } = useCatalog()
 
 useSeoMeta({
@@ -22,7 +23,7 @@ onBeforeUnmount(() => document.body.classList.remove('labs-lock'))
 
 function onLinkFocus(slug: string) { if (canvasMode.value) { spatial.flyTo(slug); spatial.pulse(slug) } }
 function onLinkClick(e: MouseEvent, slug: string) {
-  if (canvasMode.value && spatial.status.value === 'ready') { e.preventDefault(); spatial.openProject(slug) }
+  if (canvasMode.value && spatial.status.value === 'ready') { e.preventDefault(); bento.open(slug, e.currentTarget as Element) }
 }
 </script>
 
@@ -38,6 +39,7 @@ function onLinkClick(e: MouseEvent, slug: string) {
         </li>
       </ul>
     </nav>
-    <noscript><StaticIndex /></noscript>
+    <!-- Browsers with JS on parse <noscript> content as plain text, so Vue's vnode tree never matches it: tell hydration to skip its children -->
+    <noscript data-allow-mismatch="children"><StaticIndex /></noscript>
   </div>
 </template>

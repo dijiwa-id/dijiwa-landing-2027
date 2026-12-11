@@ -80,6 +80,8 @@ function back() {
           <img :src="p.canvasMedia.thumbnailFallbackWebp" :alt="`${p.title} — key visual`" width="1280" height="720" class="max-h-[70vh] w-full object-cover" fetchpriority="high">
         </figure>
 
+        <section v-if="p.canvasMedia.gallery?.length" class="mt-6" aria-label="Project gallery"><ProjectBento :cover="p.canvasMedia.gallery[0]" :gallery="p.canvasMedia.gallery.slice(1)" :title="p.title.split(' — ')[0]" /></section>
+
         <div class="mt-14 grid gap-12 lg:grid-cols-12">
           <section class="space-y-6 lg:col-span-7" aria-labelledby="summary-h">
             <h2 id="summary-h" class="eyebrow">Executive summary</h2>

@@ -19,6 +19,7 @@ export function useSpatial() {
   const focused = useState('spatial-focused', () => false)
   const router = useRouter()
   const route = useRoute()
+  const bento = useBentoModal()
 
   const getEngine = () => engine
 
@@ -76,7 +77,8 @@ export function useSpatial() {
   function bind(e: any) {
     e.on('hover', (h: any) => (hovered.value = h?.project || null))
     e.on('hovermove', (p: any) => (hoverPos.value = p))
-    e.on('select', ({ project }: any) => openProject(project.slug))
+    // a pick opens the gallery popup (its Detail button does the card → page morph via openProject)
+    e.on('select', ({ project }: any) => bento.open(project.slug, e.getScreenRect?.(project.slug) || hoverPos.value))
     e.on('quality', ({ level }: any) => { notice.value = level < 2 ? 'Lite mode is on to keep things buttery smooth.' : '' })
     e.on('contextlost', () => { fallback('GPU context lost'); engine = null; initPromise = null; canvasOn.value = false })
     if (filter.value) e.setFilter(filter.value)

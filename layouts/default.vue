@@ -17,6 +17,7 @@ onMounted(() => setTimeout(() => (loaded.value = true), 4500)) // safety net
     </main>
     <LazyProjectIndexDrawer hydrate-on-idle />
     <LazyInquiryDrawer hydrate-on-idle />
+    <ClientOnly><ProjectBentoModal /></ClientOnly>
     <ClientOnly><ToastHost /></ClientOnly>
   </div>
 </template>

@@ -151,7 +151,7 @@ const clients: [string, string][] = [['panon.ai', 'panon-ai'], ['Almeera Beauty'
       <div class="mx-auto max-w-[1440px] space-y-20">
         <div class="text-center">
           <p class="text-sm text-alabaster/60">{{ footer.eyebrow }}</p>
-          <button type="button" class="mt-4 block w-full" data-cursor="Start" aria-label="Open the project inquiry form" @click="inquiry.open({ source: 'lets-connect' })"><span class="font-serif text-[clamp(4rem,14vw,13rem)] leading-[0.88] transition-colors duration-500 hover:text-crimson-600">{{ footer.headline }}</span></button>
+          <button type="button" class="mt-4 block w-full" data-cursor="Start" aria-label="Open the project inquiry form" @click="inquiry.open({ source: 'lets-connect' })"><RollText class="font-serif text-[clamp(4rem,14vw,13rem)] leading-[0.88]" :text="footer.headline" /></button>
           <p class="mx-auto mt-6 max-w-xl text-alabaster/60">{{ footer.blurb }}</p>
           <div class="mt-8 flex flex-wrap justify-center gap-3"><button v-magnetic type="button" class="btn-primary" @click="inquiry.open({ source: 'lets-connect' })">{{ footer.cta }}</button><a v-if="profile.label" :href="profile.url" class="btn-ghost" download target="_blank" rel="noopener" data-cursor="Download"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mr-2"><path d="M7 1.5v8M3.5 6.5L7 10l3.5-3.5M2 12.5h10" /></svg>{{ profile.label }}</a></div>
         </div>

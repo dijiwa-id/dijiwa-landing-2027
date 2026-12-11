@@ -16,6 +16,7 @@
 html { scroll-behavior: smooth; background: var(--bg-obsidian); }
 body { background: var(--bg-obsidian); color: var(--text-alabaster); overflow-x: hidden; -webkit-font-smoothing: antialiased; font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; }
 body.labs-lock { overflow: hidden; }
+html.bento-lock, html.bento-lock body { overflow: hidden; }
 ::selection { background: #e10613; color: #f4f4f5; }
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #121214; }

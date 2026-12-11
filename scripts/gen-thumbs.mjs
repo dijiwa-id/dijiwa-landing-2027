@@ -36,6 +36,7 @@ function motifSvg(m, w, h, c) {
 
 let made = 0
 for (const p of data.projects) {
+  if (p.canvasMedia?.thumbnailFallbackWebp && p.canvasMedia.thumbnailFallbackWebp !== `/media/${p.slug}.webp`) continue // real artwork lives elsewhere (e.g. /media/gallery/…): no placeholder needed
   const file = path.join(out, `${p.slug}.webp`)
   if (!force && fs.existsSync(file)) continue
   const [w, h] = SIZE[p.spatialConfig.cardAspectRatio]

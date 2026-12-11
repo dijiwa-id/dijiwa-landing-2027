@@ -7,13 +7,13 @@ const load = async () => { data.value = await api('/api/admin/projects') }
 onMounted(load)
 const list = computed(() => data.value.projects.filter((p: any) => (st.value === 'all' || p.status === st.value) && (!q.value || (p.title + p.clientName).toLowerCase().includes(q.value.toLowerCase()))))
 const blank = () => ({ id: null, title: '', slug: '', clientName: '', releaseYear: new Date().getFullYear(), featuredOrder: '', categorySlug: data.value.categories[0]?.slug || '', status: 'draft', servicesText: '', accentColor: '#E10613', motif: 'grid',
-  spatialConfig: { posX: 0, posY: 0, posZ: 0, cardAspectRatio: '16:9', cardScale: 1 }, canvasMedia: { thumbnailFallbackWebp: '' }, headline: '', executiveSummary: '', clientImpactMetric: '', liveProjectUrl: '', deliverablesText: '', quote: '' })
+  spatialConfig: { posX: 0, posY: 0, posZ: 0, cardAspectRatio: '16:9', cardScale: 1 }, canvasMedia: { thumbnailFallbackWebp: '', gallery: [] }, headline: '', executiveSummary: '', clientImpactMetric: '', liveProjectUrl: '', deliverablesText: '', quote: '' })
 function edit(p?: any) {
   errors.value = {}
   if (!p) { form.value = blank(); return }
   const b = p.caseStudy?.modularBlocks || []
   form.value = { id: p.dbId, title: p.title, slug: p.slug, clientName: p.clientName, releaseYear: p.releaseYear, featuredOrder: p.featuredOrder ?? '', categorySlug: p.industryCategory.slug, status: p.status, servicesText: (p.services || []).join(', '),
-    accentColor: p.accentColor, motif: p.motif, spatialConfig: { ...p.spatialConfig }, canvasMedia: { ...p.canvasMedia }, headline: p.caseStudy?.headline || '', executiveSummary: p.caseStudy?.executiveSummary || '',
+    accentColor: p.accentColor, motif: p.motif, spatialConfig: { ...p.spatialConfig }, canvasMedia: { ...p.canvasMedia, gallery: [...(p.canvasMedia?.gallery || [])] }, headline: p.caseStudy?.headline || '', executiveSummary: p.caseStudy?.executiveSummary || '',
     clientImpactMetric: p.caseStudy?.clientImpactMetric || '', liveProjectUrl: p.caseStudy?.liveProjectUrl || '', deliverablesText: (b.find((x: any) => x.type === 'DeliverablesList')?.items || []).join('\n'), quote: b.find((x: any) => x.type === 'Quote')?.text || '' }
 }
 const payload = () => { const f = form.value; return { title: f.title, slug: f.slug, clientName: f.clientName, releaseYear: f.releaseYear, featuredOrder: f.featuredOrder, categorySlug: f.categorySlug, status: f.status,
@@ -26,6 +26,14 @@ async function save() {
 }
 async function remove(p: any) { if (!confirm(`Delete "${p.title}"? This cannot be undone.`)) return; try { await api(`/api/admin/projects/${p.dbId}`, { method: 'DELETE' }); notify('Deleted.'); await load() } catch (e: any) { notify(errMsg(e), 'err') } }
 async function toggle(p: any) { edit(p); form.value.status = p.status === 'published' ? 'draft' : 'published'; await save() }
+async function uploadGallery(ev: Event) {
+  const input = ev.target as HTMLInputElement, files = [...(input.files || [])]; input.value = ''
+  const g: string[] = form.value.canvasMedia.gallery
+  for (const file of files.slice(0, 3 - g.length)) {
+    const fd = new FormData(); fd.append('file', file); notify('Uploading…')
+    try { const r: any = await api('/api/admin/media', { method: 'POST', body: fd }); g.push(r.url); notify('Image added.') } catch (e: any) { notify(errMsg(e, 'Upload failed.'), 'err') }
+  }
+}
 async function upload(ev: Event) {
   const file = (ev.target as HTMLInputElement).files?.[0]; if (!file) return
   const fd = new FormData(); fd.append('file', file); notify('Uploading…')
@@ -57,6 +65,11 @@ async function upload(ev: Event) {
         <label class="adm-lbl">Labs card ratio<select v-model="form.spatialConfig.cardAspectRatio" class="adm-input"><option v-for="a in ['16:9', '4:5', '1:1']" :key="a">{{ a }}</option></select></label>
         <label class="adm-lbl adm-full">Services (comma separated)<input v-model="form.servicesText" class="adm-input"></label>
         <div class="adm-full"><p class="adm-lbl">Thumbnail <span class="adm-req">*</span></p><div class="adm-flex"><img v-if="form.canvasMedia.thumbnailFallbackWebp" :src="form.canvasMedia.thumbnailFallbackWebp" alt="" style="height:70px;border-radius:10px"><input type="file" accept="image/png,image/jpeg,image/webp" @change="upload"></div><span class="adm-err">{{ errors.thumbnail }}</span><small class="adm-help">JPG, PNG or WebP up to 10 MB. Converted to WebP automatically.</small></div>
+        <div class="adm-full"><p class="adm-lbl">Gallery <small class="adm-help" style="display:inline">(up to 3 extra images — with the thumbnail they form the 4-tile bento on /labs)</small></p>
+          <div class="adm-flex" style="flex-wrap:wrap;gap:10px">
+            <div v-for="(g, i) in form.canvasMedia.gallery" :key="g" style="position:relative"><video v-if="/\.(mp4|webm)$/i.test(g)" :src="g" muted style="height:70px;border-radius:10px" /><img v-else :src="g" alt="" style="height:70px;border-radius:10px"><button type="button" class="adm-btn" style="position:absolute;top:2px;right:2px;padding:0 6px" :aria-label="`Remove gallery image ${i + 1}`" @click="form.canvasMedia.gallery.splice(i, 1)">×</button></div>
+            <input v-if="form.canvasMedia.gallery.length < 3" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,video/mp4" @change="uploadGallery">
+          </div><small class="adm-help">JPG, PNG, WebP, animated GIF (kept animated) or H.264 MP4, up to 10 MB each. Images are converted to WebP automatically.</small></div>
         <label class="adm-lbl adm-full">Headline <span class="adm-req">*</span><input v-model="form.headline" class="adm-input"><span class="adm-err">{{ errors.headline }}</span></label>
         <label class="adm-lbl adm-full">Summary <span class="adm-req">*</span><textarea v-model="form.executiveSummary" rows="4" class="adm-input" /><span class="adm-err">{{ errors.executiveSummary }}</span></label>
         <label class="adm-lbl">Impact metric<input v-model="form.clientImpactMetric" class="adm-input"></label>

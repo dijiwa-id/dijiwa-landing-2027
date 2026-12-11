@@ -29,7 +29,7 @@ useHead({
       <div class="absolute inset-x-0 bottom-0 -z-10 h-[70%] opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_50%)]"><ClientOnly><HeroWorld :seed="s.n.charCodeAt(1) * 5" :scroll-fx="false" /></ClientOnly></div>
       <div class="mx-auto flex min-h-[78svh] max-w-[1440px] flex-col items-center justify-center px-4 pb-20 pt-40 text-center sm:px-8">
         <p class="text-sm text-alabaster/60">Services · {{ s.n }}</p>
-        <h1 class="mt-5 max-w-5xl font-serif text-[clamp(3.2rem,9vw,8rem)] leading-[0.92]">{{ s.headline }}</h1>
+        <h1 class="mt-5 max-w-5xl font-serif text-[clamp(3.2rem,9vw,8rem)] leading-[0.92]"><RollText letter :text="s.headline" /></h1>
         <p class="mt-8 max-w-2xl text-lg text-alabaster/70 sm:text-xl">{{ s.intro }}</p>
         <div class="mt-10 flex flex-wrap justify-center gap-3">
           <button v-magnetic type="button" data-cursor="Start" class="btn-primary" @click="inquiry.open({ service: s.preset })">Start a Project</button>

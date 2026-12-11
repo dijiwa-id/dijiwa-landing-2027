@@ -7,6 +7,7 @@ import { CustomEase } from 'gsap/CustomEase'
 import { createCardMaterial, createPostPipeline } from './shaders.js'
 import { createVertexWorld } from './world.js'
 import { poissonDisc } from './poisson.js'
+import { bentoRects } from './bentoLayout.js'
 
 gsap.registerPlugin(CustomEase)
 CustomEase.create('dijiwa', 'M0,0 C0.7,0 0.1,1 1,1') // expo.inOut-ish, matches TDD focus feel
@@ -143,7 +144,10 @@ export class SpatialEngine {
     const url = ud.project.canvasMedia.thumbnailFallbackWebp
     try {
       let tex = null
-      if (this.ktx2Slugs.has(ud.project.slug)) tex = await this.loadKtx2(ud.project.canvasMedia.thumbnailKtx2Url).catch(() => null)
+      const gallery = ud.project.canvasMedia.gallery || []
+      // Projects with several images are shown as a bento of ALL their images (cover + gallery) instead of one picture.
+      if (gallery.length) tex = await this.composeBento(ud.project, ud.project.spatialConfig?.cardAspectRatio).catch((e) => { console.warn('[engine] bento failed, using cover', e); return null })
+      if (!tex && this.ktx2Slugs.has(ud.project.slug) && !gallery.length) tex = await this.loadKtx2(ud.project.canvasMedia.thumbnailKtx2Url).catch(() => null)
       if (!tex) tex = await new THREE.TextureLoader().loadAsync(url)
       if (this.isDisposed) { tex.dispose(); return }
       tex.colorSpace = THREE.SRGBColorSpace
@@ -161,6 +165,61 @@ export class SpatialEngine {
       ud.state = 'idle'
       console.warn('[engine] texture failed', url, e)
     }
+  }
+
+  /** Current on-screen rect (CSS px) of a project's card — lets the DOM popup fly its pictures out of the card. */
+  getScreenRect(slug) {
+    const m = this.meshes.find((x) => x.userData.project.slug === slug); if (!m) return null
+    const cam = this.camera, ud = m.userData, v = new THREE.Vector3()
+    cam.updateMatrixWorld(); const W = this.canvas?.clientWidth || window.innerWidth, H = this.canvas?.clientHeight || window.innerHeight
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      v.set(m.position.x + (sx * ud.w) / 2 * (m.scale.x / ud.w), m.position.y + (sy * ud.h) / 2 * (m.scale.y / ud.h), m.position.z).project(cam)
+      const px = (v.x * 0.5 + 0.5) * W, py = (-v.y * 0.5 + 0.5) * H
+      x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py)
+    }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
+  }
+
+  /** Draw cover + gallery into one canvas laid out like the DOM bento (1: full · 2: halves · 3: big + 2 stacked · 4: big + wide + 2 squares). */
+  async composeBento(item, aspect = '16:9') {
+    const urls = [item.canvasMedia.thumbnailFallbackWebp, ...(item.canvasMedia.gallery || [])].filter(Boolean).slice(0, 4)
+    const media = (await Promise.all(urls.map((u) => this.loadDrawable(u)))).filter(Boolean)
+    if (!media.length) throw new Error('no drawable media')
+    const k = this.isMobile ? 0.75 : 1
+    const [cw, ch] = ({ '16:9': [1280, 720], '4:5': [960, 1200], '1:1': [1080, 1080] }[aspect] || [1280, 720]).map((v) => Math.round(v * k))
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch
+    const g = cv.getContext('2d'); g.fillStyle = '#100e0e'; g.fillRect(0, 0, cw, ch)
+    const rects = bentoRects(media.length, ch > cw)
+    const gap = Math.max(4, Math.round(Math.min(cw, ch) * 0.012)), rad = gap * 2.2
+    media.forEach((m, i) => {
+      const [fx, fy, fw, fh] = rects[i]
+      const x = fx * cw + gap / 2, y = fy * ch + gap / 2, w = fw * cw - gap, h = fh * ch - gap
+      const sw = m.videoWidth || m.naturalWidth || m.width, sh = m.videoHeight || m.naturalHeight || m.height
+      const sc = Math.max(w / sw, h / sh), dw = sw * sc, dh = sh * sc   // object-fit: cover
+      g.save(); g.beginPath(); g.roundRect(x, y, w, h, rad); g.clip()
+      g.drawImage(m, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
+      g.restore()
+    })
+    return new THREE.CanvasTexture(cv)
+  }
+
+  /** Image → decoded <img>; mp4 → <video> parked on an early frame. Resolves null on failure so one bad file never blanks the card. */
+  loadDrawable(url) {
+    return new Promise((resolve) => {
+      const done = (v) => resolve(v), t = setTimeout(() => done(null), 8000)
+      if (/\.(mp4|webm)(\?|$)/i.test(url)) {
+        const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous'
+        v.onloadeddata = () => { v.currentTime = Math.min(0.4, (v.duration || 1) / 2) }
+        v.onseeked = () => { clearTimeout(t); done(v) }
+        v.onerror = () => { clearTimeout(t); done(null) }
+        v.src = url
+      } else {
+        const img = new Image(); img.decoding = 'async'
+        img.onload = () => { clearTimeout(t); done(img) }; img.onerror = () => { clearTimeout(t); done(null) }
+        img.src = url
+      }
+    })
   }
 
   async loadKtx2(url) {

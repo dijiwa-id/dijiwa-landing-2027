@@ -14,7 +14,7 @@ function toProject(r: any, cats: Map<string, string>): ProjectRow {
     dbId: r.id, id: String(r.id).padStart(2, '0'), title: r.title, slug: r.slug, clientName: r.client_name, releaseYear: r.release_year,
     featuredOrder: r.featured_order ?? null, industryCategory: { slug: r.category_slug, label: cats.get(r.category_slug) || r.category_slug },
     services: J(r.services, []), accentColor: r.accent_color, motif: r.motif,
-    spatialConfig: J(r.spatial, {}), canvasMedia: J(r.media, {}), caseStudy: J(r.case_study, {}),
+    spatialConfig: J(r.spatial, {}), canvasMedia: (() => { const m = J(r.media, {}); return { ...m, gallery: Array.isArray(m.gallery) ? m.gallery : [] } })(), caseStudy: J(r.case_study, {}),
     status: r.status, updatedAt: r.updated_at
   } as ProjectRow
 }
@@ -46,7 +46,7 @@ export interface ProjectInput {
   title: string; slug: string; clientName: string; releaseYear: number; featuredOrder: number | null; categorySlug: string
   services: string[]; accentColor: string; motif: string; status: 'published' | 'draft'
   spatialConfig: { posX: number; posY: number; posZ: number; cardAspectRatio: string; cardScale: number }
-  canvasMedia: { thumbnailKtx2Url: string; thumbnailFallbackWebp: string; hoverPreviewVideoUrl: string | null }
+  canvasMedia: { thumbnailKtx2Url: string; thumbnailFallbackWebp: string; hoverPreviewVideoUrl: string | null; gallery?: string[] }
   caseStudy: { headline: string; executiveSummary: string; clientImpactMetric: string | null; liveProjectUrl: string | null; modularBlocks: any[] }
 }
 
@@ -60,6 +60,8 @@ export function validateProject(db: Db, raw: any): { ok: true; value: ProjectInp
   if (!db.prepare('SELECT 1 FROM categories WHERE slug = ?').get(categorySlug)) e.categorySlug = 'Pick a category.'
   const thumb = mediaUrl(raw?.canvasMedia?.thumbnailFallbackWebp)
   if (!thumb) e.thumbnail = 'Upload or pick a thumbnail image.'
+  // Up to 3 extra images; with the cover they form the 4-tile bento. De-duplicated, only /media|/uploads paths.
+  const gallery = [...new Set((Array.isArray(raw?.canvasMedia?.gallery) ? raw.canvasMedia.gallery : []).map(mediaUrl).filter((u: string) => u && u !== thumb))].slice(0, 3) as string[]
   const headline = str(raw?.caseStudy?.headline, 200), summary = str(raw?.caseStudy?.executiveSummary, 2000)
   if (!headline) e.headline = 'Headline is required.'
   if (summary.length < 10) e.executiveSummary = 'Summary is required (min. 10 characters).'
@@ -80,7 +82,7 @@ export function validateProject(db: Db, raw: any): { ok: true; value: ProjectInp
     title, slug, clientName: str(raw?.clientName, 120), releaseYear: year, featuredOrder: fo, categorySlug, services, accentColor: accent, motif,
     status: raw?.status === 'draft' ? 'draft' : 'published',
     spatialConfig: { posX: num(raw?.spatialConfig?.posX, -3000, 3000), posY: num(raw?.spatialConfig?.posY, -2300, 2300), posZ: num(raw?.spatialConfig?.posZ, -200, 200), cardAspectRatio: aspect, cardScale: num(raw?.spatialConfig?.cardScale, 0.5, 2.5, 1) },
-    canvasMedia: { thumbnailKtx2Url: str(raw?.canvasMedia?.thumbnailKtx2Url, 300) || thumb.replace(/\.webp$/, '.ktx2'), thumbnailFallbackWebp: thumb, hoverPreviewVideoUrl: null },
+    canvasMedia: { thumbnailKtx2Url: str(raw?.canvasMedia?.thumbnailKtx2Url, 300) || thumb.replace(/\.webp$/, '.ktx2'), thumbnailFallbackWebp: thumb, hoverPreviewVideoUrl: null, gallery },
     caseStudy: { headline, executiveSummary: summary, clientImpactMetric: str(raw?.caseStudy?.clientImpactMetric, 300) || null, liveProjectUrl: live || null, modularBlocks: blocks }
   } }
 }

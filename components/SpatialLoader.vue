@@ -14,7 +14,7 @@ const steps = computed(() => [
       <NuxtLink to="/" class="transition-colors hover:text-alabaster">Skip intro →</NuxtLink>
     </div>
     <div>
-      <img src="/logo-dijiwa.svg" alt="Dijiwa" width="178" height="43" class="mb-6 h-8 w-auto sm:h-10">
+      <img src="/logo-dijiwa-labs.svg" alt="Dijiwa Labs" width="207" height="40" class="mb-6 h-8 w-auto sm:h-10">
       <div class="font-display text-[22vw] leading-none text-alabaster sm:text-[16vw]">
         {{ String(spatial.progress.value).padStart(2, '0') }}<span class="text-crimson-600">%</span>
       </div>

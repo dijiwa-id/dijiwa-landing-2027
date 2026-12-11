@@ -23,12 +23,71 @@
   ],
   "projects": [
     {
+      "id": "19",
+      "title": "simpul.city — Spatial Digital Twin Platform",
+      "slug": "simpul-city",
+      "clientName": "simpul.city",
+      "releaseYear": 2026,
+      "featuredOrder": 1,
+      "industryCategory": {
+        "slug": "iot",
+        "label": "Enterprise & IoT"
+      },
+      "services": [
+        "Digital Twin",
+        "3D Spatial UI",
+        "Dashboard"
+      ],
+      "spatialConfig": {
+        "posX": 1500,
+        "posY": 200,
+        "posZ": 30,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1.15
+      },
+      "accentColor": "#FF1E27",
+      "motif": "grid",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/gallery/simpulcity-city-map.ktx2",
+        "thumbnailFallbackWebp": "/media/gallery/simpulcity-city-map.webp",
+        "hoverPreviewVideoUrl": null,
+        "gallery": [
+          "/media/gallery/simpulcity-building-twin.webp",
+          "/media/gallery/simpulcity-data-center.webp",
+          "/media/gallery/simpulcity-data-center-motion.webp"
+        ]
+      },
+      "caseStudy": {
+        "headline": "One spatial view, from the whole city down to a single room.",
+        "executiveSummary": "We designed the simpul.city dashboard as a single spatial interface across scales. Operators start on a 3D city map with live sensor markers, drop into a building to read floor-by-floor status, and go deeper into a data-center room. Gauges, trends and alerts always sit beside the model they describe.",
+        "clientImpactMetric": "One consistent navigation model across city, building and room scales, so operators always know where they are and what needs attention.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "Digital Twin UI/UX",
+              "City-scale 3D Map & Sensor Layer",
+              "Building & Floor Twin Views",
+              "Data Center Room Twin",
+              "Real-time Telemetry Dashboard",
+              "Motion & Interaction Prototype"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "One spatial view, from city to room."
+          }
+        ]
+      }
+    },
+    {
       "id": "01",
       "title": "panon.ai — Computer Vision & Surveillance AI",
       "slug": "panon-ai",
       "clientName": "panon.ai (AI Startup)",
       "releaseYear": 2025,
-      "featuredOrder": 1,
+      "featuredOrder": 2,
       "industryCategory": {
         "slug": "ai",
         "label": "A.I. & Computer Vision"
@@ -50,11 +109,15 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/panon-ai.ktx2",
         "thumbnailFallbackWebp": "/media/panon-ai.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": [
+          "/media/gallery/panon-gate-recognition.webp",
+          "/media/gallery/panon-tumbler.mp4"
+        ]
       },
       "caseStudy": {
         "headline": "Making autonomous surveillance AI trustworthy at first glance.",
-        "executiveSummary": "panon.ai trusted us to shape a complete brand: identity, design system and analytics dashboard for their Surveillance AI and Computer Vision product. We turned serious tech into something people actually feel good about using.",
+        "executiveSummary": "panon.ai trusted us to shape a complete brand: identity, design system and analytics dashboard for their Surveillance AI and Computer Vision product. We turned serious tech into something people actually feel good about using, then carried it beyond the screen: a face-recognition access gate visualised in 3D and branded merchandise built on the same supergraphic.",
         "clientImpactMetric": "Consistent visuals across every touchpoint made complex Computer Vision easy to understand, and easy to trust.",
         "liveProjectUrl": null,
         "modularBlocks": [
@@ -64,7 +127,9 @@
               "Brand Identity System",
               "Supergraphic & Guidelines",
               "AI Analytic Dashboard UI/UX",
-              "Mobile & Web Design"
+              "Mobile & Web Design",
+              "Access Gate Visualization (3D)",
+              "Branded Merchandise — Tumbler"
             ]
           },
           {
@@ -75,12 +140,68 @@
       }
     },
     {
+      "id": "20",
+      "title": "panon.ai Access Gate — Face-Recognition Turnstile",
+      "slug": "panon-access-gate",
+      "clientName": "panon.ai (AI Startup)",
+      "releaseYear": 2025,
+      "featuredOrder": 3,
+      "industryCategory": {
+        "slug": "ai",
+        "label": "A.I. & Computer Vision"
+      },
+      "services": [
+        "3D Visualization",
+        "Computer Vision",
+        "Product Design"
+      ],
+      "spatialConfig": {
+        "posX": -1000,
+        "posY": 600,
+        "posZ": 0,
+        "cardAspectRatio": "16:9",
+        "cardScale": 1
+      },
+      "accentColor": "#E10613",
+      "motif": "vision",
+      "canvasMedia": {
+        "thumbnailKtx2Url": "/media/gallery/panon-gate-recognition.ktx2",
+        "thumbnailFallbackWebp": "/media/gallery/panon-gate-recognition.webp",
+        "hoverPreviewVideoUrl": null,
+        "gallery": [
+          "/media/panon-ai.webp",
+          "/media/gallery/panon-tumbler.mp4"
+        ]
+      },
+      "caseStudy": {
+        "headline": "Where computer vision meets the front door.",
+        "executiveSummary": "A 3D visualisation of how panon.ai's computer vision moves from the dashboard into the physical world: tripod turnstiles with camera-equipped terminals that recognise faces at the gate. We designed the gate, the terminal screen and the motion render that explains it in seconds.",
+        "clientImpactMetric": "Makes an invisible AI capability tangible: buyers see exactly where it lives and how it feels to use.",
+        "liveProjectUrl": null,
+        "modularBlocks": [
+          {
+            "type": "DeliverablesList",
+            "items": [
+              "3D Gate Visualization",
+              "Terminal Screen UI",
+              "Motion Render",
+              "Brand Application"
+            ]
+          },
+          {
+            "type": "Quote",
+            "text": "Where computer vision meets the front door."
+          }
+        ]
+      }
+    },
+    {
       "id": "02",
       "title": "Almeera Beauty — Luxury Packaging & Identity",
       "slug": "almeera-beauty",
       "clientName": "Almeera Beauty Skincare",
       "releaseYear": 2025,
-      "featuredOrder": 2,
+      "featuredOrder": 4,
       "industryCategory": {
         "slug": "branding",
         "label": "Branding & Packaging"
@@ -102,7 +223,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/almeera-beauty.ktx2",
         "thumbnailFallbackWebp": "/media/almeera-beauty.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Capturing the essence of modern beauty.",
@@ -132,7 +254,7 @@
       "slug": "lemberg-wine",
       "clientName": "Lemberg Wine Estate (South Africa)",
       "releaseYear": 2025,
-      "featuredOrder": 3,
+      "featuredOrder": 5,
       "industryCategory": {
         "slug": "web3d",
         "label": "Web & 3D"
@@ -154,7 +276,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/lemberg-wine.ktx2",
         "thumbnailFallbackWebp": "/media/lemberg-wine.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Pouring elegance into the digital space.",
@@ -184,7 +307,7 @@
       "slug": "clairis",
       "clientName": "Clairis",
       "releaseYear": 2025,
-      "featuredOrder": 4,
+      "featuredOrder": 6,
       "industryCategory": {
         "slug": "ai",
         "label": "A.I. & Computer Vision"
@@ -205,7 +328,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/clairis.ktx2",
         "thumbnailFallbackWebp": "/media/clairis.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Skin health, one friendly scan away.",
@@ -231,7 +355,7 @@
       "slug": "digital-twin-command",
       "clientName": "Industrial & Smart Estate Infrastructure",
       "releaseYear": 2026,
-      "featuredOrder": 5,
+      "featuredOrder": 7,
       "industryCategory": {
         "slug": "iot",
         "label": "Enterprise & IoT"
@@ -253,7 +377,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/digital-twin-command.ktx2",
         "thumbnailFallbackWebp": "/media/digital-twin-command.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Turning complexity into absolute clarity.",
@@ -283,7 +408,7 @@
       "slug": "command-center-dashboard",
       "clientName": "Enterprise Operations",
       "releaseYear": 2026,
-      "featuredOrder": 6,
+      "featuredOrder": 8,
       "industryCategory": {
         "slug": "iot",
         "label": "Enterprise & IoT"
@@ -304,7 +429,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/command-center-dashboard.ktx2",
         "thumbnailFallbackWebp": "/media/command-center-dashboard.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "One screen to command the whole operation.",
@@ -333,7 +459,7 @@
       "slug": "malaysian-healthcare",
       "clientName": "Malaysian Digital Healthcare Provider",
       "releaseYear": 2025,
-      "featuredOrder": 7,
+      "featuredOrder": 9,
       "industryCategory": {
         "slug": "uiux",
         "label": "UI/UX & Apps"
@@ -355,11 +481,14 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/malaysian-healthcare.ktx2",
         "thumbnailFallbackWebp": "/media/malaysian-healthcare.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": [
+          "/media/gallery/selangkah-interaction.mp4"
+        ]
       },
       "caseStudy": {
         "headline": "Designing healthcare is designing trust.",
-        "executiveSummary": "We gave a Malaysian digital healthcare provider's medical app a full UI/UX revamp: safe and accurate with sensitive data, yet warm, intuitive and modern for patients, doctors and clinic admins.",
+        "executiveSummary": "We gave a Malaysian digital healthcare provider's medical app a full UI/UX revamp: safe and accurate with sensitive data, yet warm, intuitive and modern for patients, doctors and clinic admins. An interaction video shows the revamped app in motion.",
         "clientImpactMetric": "A design that serves both the technical and the emotional needs of every kind of user.",
         "liveProjectUrl": null,
         "modularBlocks": [
@@ -369,7 +498,8 @@
               "UX Research & Flows",
               "Mobile App UI Design",
               "Design System",
-              "Prototype & Handoff"
+              "Prototype & Handoff",
+              "Interaction Video"
             ]
           },
           {
@@ -385,7 +515,7 @@
       "slug": "afrasean",
       "clientName": "Afrasean",
       "releaseYear": 2025,
-      "featuredOrder": 8,
+      "featuredOrder": 10,
       "industryCategory": {
         "slug": "web3d",
         "label": "Web & 3D"
@@ -407,7 +537,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/afrasean.ktx2",
         "thumbnailFallbackWebp": "/media/afrasean.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Connecting community, fostering growth.",
@@ -433,7 +564,7 @@
       "slug": "tangkas-erp",
       "clientName": "Tangkas",
       "releaseYear": 2025,
-      "featuredOrder": 9,
+      "featuredOrder": 11,
       "industryCategory": {
         "slug": "iot",
         "label": "Enterprise & IoT"
@@ -454,7 +585,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/tangkas-erp.ktx2",
         "thumbnailFallbackWebp": "/media/tangkas-erp.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Enterprise software that feels fast.",
@@ -483,7 +615,7 @@
       "slug": "pln-digital-twin",
       "clientName": "PLN (Smart Estate)",
       "releaseYear": 2026,
-      "featuredOrder": 10,
+      "featuredOrder": 12,
       "industryCategory": {
         "slug": "iot",
         "label": "Enterprise & IoT"
@@ -505,7 +637,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/pln-digital-twin.ktx2",
         "thumbnailFallbackWebp": "/media/pln-digital-twin.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Live power and CCTV telemetry, unified.",
@@ -534,7 +667,7 @@
       "slug": "marlir",
       "clientName": "Marlir",
       "releaseYear": 2024,
-      "featuredOrder": 11,
+      "featuredOrder": 13,
       "industryCategory": {
         "slug": "uiux",
         "label": "UI/UX & Apps"
@@ -555,7 +688,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/marlir.ktx2",
         "thumbnailFallbackWebp": "/media/marlir.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Mobility, made simple and friendly.",
@@ -581,7 +715,7 @@
       "slug": "smart-bjb",
       "clientName": "BJB",
       "releaseYear": 2024,
-      "featuredOrder": 12,
+      "featuredOrder": 14,
       "industryCategory": {
         "slug": "uiux",
         "label": "UI/UX & Apps"
@@ -602,7 +736,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/smart-bjb.ktx2",
         "thumbnailFallbackWebp": "/media/smart-bjb.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Secure banking, made easy to use.",
@@ -628,7 +763,7 @@
       "slug": "medio-rme",
       "clientName": "Medio",
       "releaseYear": 2024,
-      "featuredOrder": 13,
+      "featuredOrder": 15,
       "industryCategory": {
         "slug": "uiux",
         "label": "UI/UX & Apps"
@@ -649,7 +784,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/medio-rme.ktx2",
         "thumbnailFallbackWebp": "/media/medio-rme.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Healthcare tech with a human face.",
@@ -675,7 +811,7 @@
       "slug": "earshtours",
       "clientName": "Earsh Tours",
       "releaseYear": 2024,
-      "featuredOrder": 14,
+      "featuredOrder": 16,
       "industryCategory": {
         "slug": "web3d",
         "label": "Web & 3D"
@@ -696,7 +832,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/earshtours.ktx2",
         "thumbnailFallbackWebp": "/media/earshtours.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Trips that start with a great first click.",
@@ -722,7 +859,7 @@
       "slug": "hr-dashboard",
       "clientName": "HR Platform",
       "releaseYear": 2025,
-      "featuredOrder": 15,
+      "featuredOrder": 17,
       "industryCategory": {
         "slug": "uiux",
         "label": "UI/UX & Apps"
@@ -743,7 +880,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/hr-dashboard.ktx2",
         "thumbnailFallbackWebp": "/media/hr-dashboard.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Human-centric design for people operations.",
@@ -772,7 +910,7 @@
       "slug": "iot-dashboard",
       "clientName": "IoT Platform",
       "releaseYear": 2026,
-      "featuredOrder": 16,
+      "featuredOrder": 18,
       "industryCategory": {
         "slug": "iot",
         "label": "Enterprise & IoT"
@@ -793,7 +931,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/iot-dashboard.ktx2",
         "thumbnailFallbackWebp": "/media/iot-dashboard.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Sensors, made legible.",
@@ -822,7 +961,7 @@
       "slug": "digital-twin-ui",
       "clientName": "Confidential Enterprise Client",
       "releaseYear": 2026,
-      "featuredOrder": 17,
+      "featuredOrder": 19,
       "industryCategory": {
         "slug": "iot",
         "label": "Enterprise & IoT"
@@ -843,7 +982,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/digital-twin-ui.ktx2",
         "thumbnailFallbackWebp": "/media/digital-twin-ui.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Physical assets, mirrored in real time.",
@@ -872,7 +1012,7 @@
       "slug": "medical-dashboard",
       "clientName": "Healthcare Platform",
       "releaseYear": 2025,
-      "featuredOrder": 18,
+      "featuredOrder": 20,
       "industryCategory": {
         "slug": "uiux",
         "label": "UI/UX & Apps"
@@ -893,7 +1033,8 @@
       "canvasMedia": {
         "thumbnailKtx2Url": "/media/medical-dashboard.ktx2",
         "thumbnailFallbackWebp": "/media/medical-dashboard.webp",
-        "hoverPreviewVideoUrl": null
+        "hoverPreviewVideoUrl": null,
+        "gallery": []
       },
       "caseStudy": {
         "headline": "Clinical accuracy, calm interface.",

@@ -9,7 +9,7 @@ useHead({ link: [{ rel: 'canonical', href: `${cfg.public.siteUrl}/services` }] }
 <template>
   <section class="mx-auto max-w-[1440px] px-4 pb-28 pt-40 text-center sm:px-8 sm:pt-48" aria-labelledby="svc-h">
     <p class="text-sm text-alabaster/60">Services</p>
-    <h1 id="svc-h" class="mt-5 font-serif text-[clamp(3.2rem,9vw,8rem)] leading-[0.92]">We know what<br>we're good at!</h1>
+    <h1 id="svc-h" class="mt-5 font-serif text-[clamp(3.2rem,9vw,8rem)] leading-[0.92]"><RollText letter text="We know what" /><br><RollText letter text="we're good at!" /></h1>
     <ul class="service-stack mt-20 space-y-1">
       <li v-for="s in servicePages" :key="s.slug" class="service-word" data-reveal>
         <NuxtLink :to="`/services/${s.slug}`" class="group block" data-cursor="Open">
