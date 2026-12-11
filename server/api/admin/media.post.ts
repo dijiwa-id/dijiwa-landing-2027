@@ -33,7 +33,7 @@ export default defineEventHandler(async (event) => {
     animated = (meta.pages || 1) > 1
     if (animated && (meta.pages || 1) > MAX_FRAMES) throw new Error('too many frames')
     const img = sharp(file.data, { animated, limitInputPixels: 80_000_000 })
-    out = await (animated ? img.resize({ width: 1280, withoutEnlargement: true }) : img.rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true })).webp({ quality: animated ? 78 : 82 }).toBuffer()
+    out = await (animated ? img.resize({ width: 1280, withoutEnlargement: true }) : img.rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true })).webp({ quality: animated ? 55 : 82, ...(animated ? { effort: 5, smartSubsample: true } : {}) }).toBuffer()
   } catch { throw createError({ statusCode: 415, statusMessage: 'That file is not a valid image or MP4 (use JPG, PNG, WebP, GIF or MP4).' }) }
   await writeFile(resolve(dir, id + '.webp'), out)
   audit(event, 'media.upload', id + '.webp'); return { ok: true, url: `/uploads/${id}.webp`, kind: animated ? 'animation' : 'image' }
