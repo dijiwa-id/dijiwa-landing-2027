@@ -18,9 +18,9 @@ function pickService(preset: string) { svcOpen.value = false; inquiry.open({ ser
 
 <template>
   <header class="pointer-events-none fixed inset-x-0 top-0 z-40" role="banner">
-    <div class="relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-start gap-4 px-4 pt-4 sm:px-8 sm:pt-6">
+    <div class="relative grid w-full grid-cols-[1fr_auto_1fr] items-start gap-4 px-4 pt-4 sm:px-6 sm:pt-6">
       <!-- Stacked mini menu -->
-      <nav class="pointer-events-auto hidden origin-top-left text-sm leading-[1.35] transition-transform duration-500 ease-out lg:block" :class="scrolled ? 'scale-[1.45] mix-blend-difference' : ''" aria-label="Primary">
+      <nav class="pointer-events-auto hidden origin-top-left text-base leading-[1.4] transition-transform duration-500 ease-out lg:block" :class="scrolled ? 'scale-[1.45] mix-blend-difference' : ''" aria-label="Primary">
         <ul>
           <li><NuxtLink to="/#works" class="hover:text-crimson-500">Work ({{ catalog.projects.length }})</NuxtLink></li>
           <li><NuxtLink to="/#about" class="hover:text-crimson-500">Agency</NuxtLink></li>

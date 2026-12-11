@@ -7,3 +7,9 @@ node_modules
 .git
 docs
 tests
+.env.*
+!.env.example
+!.env.production.example
+deploy
+docker-compose*.yml
+Dockerfile

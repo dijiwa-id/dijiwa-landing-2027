@@ -1,0 +1,22 @@
+# Reverse proxy: automatic HTTPS (Let's Encrypt) when SITE_ADDRESS is a real domain.
+# Local test: SITE_ADDRESS=localhost  (Caddy issues a local self-signed cert) or :80 for plain HTTP.
+{$SITE_ADDRESS:localhost} {
+	encode zstd gzip
+	# Caddy replaces any client-supplied X-Forwarded-For, so rate limiting by IP can't be spoofed.
+	reverse_proxy web:3000 {
+		health_uri /api/health
+		health_interval 15s
+	}
+	request_body {
+		max_size 12MB
+	}
+	log {
+		output stdout
+		format console
+	}
+}
+
+# Optional: redirect www -> apex when WWW_ADDRESS is set (e.g. www.dijiwa.id)
+{$WWW_ADDRESS:www.invalid.localhost} {
+	redir https://{$SITE_ADDRESS:localhost}{uri} permanent
+}

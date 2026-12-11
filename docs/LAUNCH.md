@@ -9,3 +9,16 @@
 3. **Deploy**: a Node server with a persistent disk (`nuxt build`, then `node .output/server/index.mjs`). Not Vercel/Cloudflare Pages unless you switch to `local`/`dato`. `routeRules` set SWR caching + security headers.
 4. `robots.txt` and `sitemap.xml` are generated dynamically. Admin → Settings → SEO controls search-engine indexing; turn it on at launch.
 5. Run `docs/QA-CHECKLIST.md`; ship when green.
+
+## Docker production (Caddy + app + daily backup)
+
+```bash
+cp .env.production.example .env.production        # fill admin email/password, SITE_ADDRESS, NUXT_PUBLIC_SITE_URL
+docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml ps       # web should become "healthy"
+```
+- **Local rehearsal**: `SITE_ADDRESS=localhost` → https://localhost (accept Caddy's local cert). Admin: `/admin`.
+- **Go-live**: point DNS A/AAAA of the domain to the server, open ports 80/443, set `SITE_ADDRESS=dijiwa.id`, `NUXT_PUBLIC_SITE_URL=https://dijiwa.id`, then re-run `up -d`. Caddy gets/renews the Let's Encrypt cert automatically.
+- **Data**: volume named volume `dijiwa_dijiwa-data` holds the SQLite DB, `/uploads` and daily snapshots in `/data/backups` (14 kept). Copy them off-server regularly: `docker cp dijiwa-backup-1:/data/backups ./backups`.
+- **Update**: `git pull && docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build`.
+- **Logs**: `docker compose -f docker-compose.prod.yml logs -f web caddy`.

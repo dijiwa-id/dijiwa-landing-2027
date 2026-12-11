@@ -1,0 +1,52 @@
+# Production stack: Caddy (HTTPS, 80/443) -> Nuxt/Nitro app (internal only) + scheduled SQLite backups.
+#   cp .env.production.example .env.production   # edit values
+#   docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+name: dijiwa
+services:
+  web:
+    build: .
+    image: dijiwa-landing:latest
+    restart: unless-stopped
+    env_file: .env.production
+    expose: ["3000"]            # not published to the host; only Caddy can reach it
+    volumes: ["dijiwa-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 768m
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web: { condition: service_healthy }
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+      WWW_ADDRESS: ${WWW_ADDRESS:-www.invalid.localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+  backup:
+    image: dijiwa-landing:latest
+    depends_on: [web]
+    restart: unless-stopped
+    env_file: .env.production
+    environment: { BACKUP_DIR: /data/backups, BACKUP_KEEP: "14" }
+    volumes: ["dijiwa-data:/data"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    # Daily consistent snapshot of the SQLite DB (uploads live in the same volume under /data/uploads)
+    entrypoint: ["node", "-e", "const{spawnSync:s}=require('child_process');const run=()=>s('node',['scripts/backup-db.mjs'],{stdio:'inherit'});run();setInterval(run,24*3600*1000)"]
+    healthcheck: { disable: true }
+
+volumes:
+  dijiwa-data:
+  caddy-data:
+  caddy-config:

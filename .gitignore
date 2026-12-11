@@ -11,3 +11,5 @@ Thumbs.db
 *.sqlite-wal
 *.sqlite-shm
 backups/
+
+.env.production
