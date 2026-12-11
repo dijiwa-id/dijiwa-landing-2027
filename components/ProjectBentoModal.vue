@@ -76,6 +76,9 @@ function onKey(e: KeyboardEvent) {
   }
 }
 watch(() => project.value?.slug, (s) => { if (s && !mounted.value) show(); else if (!s && mounted.value && !busy.value) finish() }, { flush: 'post' })
+// Browser Back / any navigation while the popup is open: drop it immediately (no animation) so it never lingers over the next page
+const route = useRoute()
+watch(() => route.fullPath, () => { if (mounted.value) finish() })
 onMounted(() => window.addEventListener('keydown', onKey, true))
 onBeforeUnmount(() => { window.removeEventListener('keydown', onKey, true); lock(false) })
 </script>
